@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Dark theme (default) ─── */
+:root,
+[data-theme="dark"] {
+  --bg:           #0a0a0a;
+  --surface:      #111111;
+  --surface-2:    #1a1a1a;
+  --surface-3:    #222222;
+  --border:       #2a2a2a;
+  --border-light: #383838;
+  --fg:           #fafafa;
+  --fg-2:         #a1a1aa;
+  --fg-3:         #71717a;
+  --accent-bg:    #ffffff;
+  --accent-fg:    #000000;
+  --focus-ring:   rgba(255, 255, 255, 0.18);
+  --skeleton-base:#1f1f1f;
+  --skeleton-glow:#2b2b2b;
+  --chart-grid:   #2a2a2a;
+  --chart-tick:   #71717a;
+  --chart-legend: #a1a1aa;
+  --scrollbar-track: #111111;
+  --scrollbar-thumb: #333333;
+  --scrollbar-hover: #444444;
+  color-scheme: dark;
+}
+
+/* ─── Light theme ─── */
+[data-theme="light"] {
+  --bg:           #f4f4f5;
+  --surface:      #ffffff;
+  --surface-2:    #f4f4f5;
+  --surface-3:    #e4e4e7;
+  --border:       #d4d4d8;
+  --border-light: #a1a1aa;
+  --fg:           #09090b;
+  --fg-2:         #3f3f46;
+  --fg-3:         #71717a;
+  --accent-bg:    #18181b;
+  --accent-fg:    #ffffff;
+  --focus-ring:   rgba(9, 9, 11, 0.12);
+  --skeleton-base:#e8e8ea;
+  --skeleton-glow:#f3f3f5;
+  --chart-grid:   #d4d4d8;
+  --chart-tick:   #52525b;
+  --chart-legend: #3f3f46;
+  --scrollbar-track: #e4e4e7;
+  --scrollbar-thumb: #a1a1aa;
+  --scrollbar-hover: #71717a;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
+
+/* ─── Utility classes driven by CSS vars ─── */
+.bg-theme       { background-color: var(--bg); }
+.bg-surface     { background-color: var(--surface); }
+.bg-surface-2   { background-color: var(--surface-2); }
+.bg-surface-3   { background-color: var(--surface-3); }
+.border-theme   { border-color: var(--border); }
+.border-theme-l { border-color: var(--border-light); }
+.text-fg        { color: var(--fg); }
+.text-fg-2      { color: var(--fg-2); }
+.text-fg-3      { color: var(--fg-3); }
+.accent-btn     { background-color: var(--accent-bg); color: var(--accent-fg); }
+
+/* ─── Animations ─── */
+.animate-fade-in {
+  animation: fadeIn 0.12s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(2px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-base) 0%,
+    var(--skeleton-glow) 50%,
+    var(--skeleton-base) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+/* ─── Focus styles ─── */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--border-light) !important;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+/* ─── Recharts tooltip fix ─── */
+.recharts-tooltip-wrapper { outline: none !important; }
+.recharts-default-tooltip { display: none !important; }
